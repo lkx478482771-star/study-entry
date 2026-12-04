@@ -31,7 +31,7 @@
   var m = /[#&]t=([A-Za-z0-9_\-]+)/.exec(location.hash || '');
   if (!m) { fail('这个链接少了设备令牌'); return; }
   var token = m[1];
-  var fallback = 'https://a1396c8e5be23f.app.lhr.life';
+  var fallback = 'https://e1796879f3175a.app.lhr.life';
   function go(origin) {
     if (!/^https:\/\/[A-Za-z0-9.\-]+$/.test(origin)) { fail('当前地址格式不对'); return; }
     msg.textContent = '找到了，正在打开…';
