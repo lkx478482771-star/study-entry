@@ -6,7 +6,7 @@
   function say(t) { if (box) box.textContent = t; }
   if (!m) { say('这个链接少了设备令牌'); return; }
   var token = m[1];
-  var fallback = 'https://7e13e02140de81.app.lhr.life';
+  var fallback = 'https://f10b13621cffb8.app.lhr.life';
   function ok(o) { return /^https:\/\/[A-Za-z0-9.\-]+$/.test(o || ''); }
   var jumped = false;
   function go(o) {
