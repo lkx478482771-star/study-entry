@@ -4,9 +4,29 @@
   var m = /[#&]t=([A-Za-z0-9_\\-]+)/.exec(location.hash || '');
   var box = document.getElementById('msg');
   function say(t) { if (box) box.textContent = t; }
-  if (!m) { say('这个链接少了设备令牌'); return; }
+  var sub = document.getElementById('sub');
+  function say2(t) { if (sub) sub.textContent = t; }
+  if (!m) {
+    say('这个链接少了设备令牌');
+    say2('回电脑上：设置 → 外网访问 → 复制固定入口，重新收藏那条');
+    return;
+  }
   var token = m[1];
-  var fallback = 'https://36afb2f9e2595c.app.lhr.life';
+  var fallback = 'https://taxation-johnny-houston-out.trycloudflare.com';
+  // 空窗期（隧道刚换域名、入口还没推到）别丢一句报错就完事：自己重试几轮，人不用动手。
+  var tries = 0;
+  function retry() {
+    tries += 1;
+    if (tries > 8) {
+      say('电脑上的外网访问可能没开');
+      say2('回电脑上点「开启外网访问」，再刷新这一页');
+      return;
+    }
+    var wait = tries <= 2 ? 3 : 10;
+    say('地址正在更新，' + wait + ' 秒后自动重试…');
+    say2('不用动手机，它自己会再试（第 ' + tries + ' 次）');
+    setTimeout(function () { location.reload(); }, wait * 1000);
+  }
   function ok(o) { return /^https:\/\/[A-Za-z0-9.\-]+$/.test(o || ''); }
   var jumped = false;
   function go(o) {
@@ -59,7 +79,7 @@
       });
     });
     if (ok(fallback) && cand.indexOf(fallback) < 0) cand.push(fallback);
-    if (!cand.length) { say('没找到当前地址：电脑上的外网访问可能没开'); return; }
+    if (!cand.length) { retry(); return; }
     say('找到 ' + cand.length + ' 个地址，正在挑能用的…');
     return firstAlive(cand).then(function (hit) { go(hit || cand[0]); });
   });
@@ -69,5 +89,5 @@
 <text id="msg" x="180" y="108" fill="#e6e9f0" font-size="16" text-anchor="middle"
       font-family="-apple-system, PingFang SC, Microsoft YaHei, sans-serif">正在找你的学习系统…</text>
 <text x="180" y="136" fill="#9aa4b8" font-size="12" text-anchor="middle"
-      font-family="-apple-system, PingFang SC, Microsoft YaHei, sans-serif">收藏这一个页面就行，地址变了它会自己跟过去</text>
+      font-family="-apple-system, PingFang SC, Microsoft YaHei, sans-serif" id="sub">收藏这一个页面就行，地址变了它会自己跟过去</text>
 </svg>

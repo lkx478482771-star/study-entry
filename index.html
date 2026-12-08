@@ -31,7 +31,7 @@
   var m = /[#&]t=([A-Za-z0-9_\-]+)/.exec(location.hash || '');
   if (!m) { fail('这个链接少了设备令牌'); return; }
   var token = m[1];
-  var fallback = 'https://36afb2f9e2595c.app.lhr.life';
+  var fallback = 'https://taxation-johnny-houston-out.trycloudflare.com';
   function go(origin) {
     if (!/^https:\/\/[A-Za-z0-9.\-]+$/.test(origin)) { fail('当前地址格式不对'); return; }
     msg.textContent = '找到了，正在打开…';
@@ -43,7 +43,9 @@
     .catch(function () {
       // 镜像缓存/同步失败时退回「发布时写进页面的那个地址」——旧地址可能已失效，但至少不白屏
       if (/^https:\/\/[A-Za-z0-9.\-]+$/.test(fallback)) { go(fallback); return; }
-      fail('没找到当前地址：电脑上的外网访问可能没开');
+      // 连 current.json 都拿不到（github.io 在国内手机上经常整页超时）：转去 jsDelivr 镜像那版，
+      // 那边会走 raw 代理实时取地址。旧书签靠这一步升级，不用让用户重新收藏。
+      location.replace('https://fastly.jsdelivr.net/gh/lkx478482771-star/study-entry@main/entry6.svg' + '#t=' + token);
     });
 })();
 </script>
